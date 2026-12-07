@@ -230,7 +230,11 @@ void SDL3GameWindow::pollEvents() {
             onTouchStart(ev.tfinger.fingerID, ev.tfinger.x * w, ev.tfinger.y * h);
             break;
         }
-        case SDL_EVENT_FINGER_UP: {
+        case SDL_EVENT_FINGER_UP:
+#if SDL_VERSION_ATLEAST(3, 2, 0)
+        case SDL_EVENT_FINGER_CANCELED:
+#endif
+        {
             int w, h;
             getWindowSize(w, h);
             onTouchEnd(ev.tfinger.fingerID, ev.tfinger.x * w, ev.tfinger.y * h);
